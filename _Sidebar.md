@@ -1,4 +1,4 @@
-## [Wiki](https://github.com/spring-roomescape-migration/spring-roomescape-migration/wiki)
+# [Wiki](https://github.com/spring-roomescape-migration/spring-roomescape-migration/wiki)
 
 ## **인프라**
 - [The need for CI/CD](https://github.com/spring-roomescape-migration/spring-roomescape-migration/wiki/CI-CD-%ED%95%84%EC%9A%94%EC%84%B1-%EB%B0%8F-%EC%A0%95%EC%9D%98)

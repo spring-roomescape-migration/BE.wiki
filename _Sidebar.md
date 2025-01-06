@@ -1,5 +1,3 @@
-# **Sidebar**
-
 ## [Wiki](https://github.com/spring-roomescape-migration/spring-roomescape-migration/wiki)
 
 ## **인프라**

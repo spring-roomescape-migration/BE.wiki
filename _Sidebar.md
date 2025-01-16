@@ -2,7 +2,7 @@
 
 ### **인프라**
 - [CI, CD의 필요성](https://github.com/spring-roomescape-migration/spring-roomescape-migration/wiki/CI,-CD%EC%9D%98-%ED%95%84%EC%9A%94%EC%84%B1)
-- [AWS 비용 64% 절감 : 18만원에서 7만원으로 절약한 방법](https://github.com/spring-roomescape-migration/spring-roomescape-migration/wiki/AWS-%EB%B9%84%EC%9A%A9%EC%9D%84-%EC%A4%84%EC%97%AC%EB%B3%B4%EA%B8%B0-%EC%9C%84%ED%95%9C-%EB%85%B8%EB%A0%A5)
+- [AWS 비용 64% 절감 : 18만원에서 7만원으로 절약한 방법](https://github.com/spring-roomescape-migration/spring-roomescape-migration/wiki/AWS-%EB%B9%84%EC%9A%A9-64%25-%EC%A0%88%EA%B0%90-:-18%EB%A7%8C%EC%9B%90%EC%97%90%EC%84%9C-7%EB%A7%8C%EC%9B%90%EC%9C%BC%EB%A1%9C-%EC%A0%88%EC%95%BD%ED%95%9C-%EB%B0%A9%EB%B2%95)
 
 
 

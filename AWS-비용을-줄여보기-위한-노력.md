@@ -67,7 +67,7 @@ P.S. 이 와중에 환율로 인해서 비용이 증가하는 서러움은 누�
 어떻게 NAT 게이트웨이는 인바운드(외부에서 들어오는 요청) 연결은 무시하면서 아웃바운드(인스턴스가 외부에 요청) 연결은 가능할까?
 <br>
 
-NAT 게이트웨이가 관리형 서비스이기에 명확하게 이해는 어렵지만, [공식문서](https://docs.aws.amazon.com/ko_kr/vpc/latest/userguide/nat-gateway-scenarios.html)에 따르면 라우팅 테이블을 이용해서 이를 관리한다고 설명합니다.
+NAT 게이트웨이가 관리형 서비스이기에 명확하게 이해는 어렵지만, [공식문서(NAT Gateway 사용 사례)](https://docs.aws.amazon.com/ko_kr/vpc/latest/userguide/nat-gateway-scenarios.html)에 따르면 라우팅 테이블을 이용해서 이를 관리한다고 설명합니다.
 <br>
 
 즉, 프라이빗 서브넷의 인스턴스가 외부 서버에 요청을 보내면 NAT 게이트웨이는 인스턴스의 프라이빗 IP(+포트)와 외부 서버의 대상 공인 IP(+포트)를 기록하고, 외부 서버가 응답을 보내면 NAT 게이트웨이는 이를 비교하여 판단하게 된다는 것 같습니다.
@@ -76,6 +76,9 @@ NAT 게이트웨이가 관리형 서비스이기에 명확하게 이해는 어�
 
 각설하고,,, 
 <br>
+<br>
+
+### NATGateway 비용을 줄이기 위해 NAT Instance로 전환해보자!
 <br>
 
 NAT 게이트웨이의 비용은 24시간 * 30일 * $0.059 USD = $42.48(61,708원)가 고정적으로 발생하게 된다.
@@ -203,9 +206,58 @@ IP 조각화 | UDP 프로토콜에서 IP 조각화된 패킷의 전달을 지원
 
 쓸데없이 라우팅 테이블의 라우팅 문제인줄 알고 있었다,,,
 <br>
+<br>
 
-이제 ALB 및 CI/CD를 연결하기만 하면 되는데, 만약 이게 가능하다면 NAT Gateway는 Nat Instance로 잘 이전이 되는 것이고 이로 인해 매 달 $42.48(61,708원)를 아낄 수 있게 된다!
+## 결론
+<br>
+
+결론적으로 ROUTE 53, ALB 및 CodePipeline을 새로운 NAT 인스턴스에 잘 이전했고, 비용은 추후에 청구되겠지만 매 달 $42.48(61,708원)를 아낄 수 있게 될 것이다! 야~~호~~~
 
 <br>
 <br>
 
+## 번외 - NAT Instance로 마이그레이션 하니 VPC Endpoint 비용도 사라졌다!
+<br>
+
+추가적으로 VPC의 VPC Endpoint 비용도 줄여야한다.
+<br>
+<br>
+
+VPC 엔드포인트는 Public IP가 없어도 인스턴스에 접속이 가능하게 만들어주는 AWS 서비스이다.
+<br>
+
+VPC 엔드포인트는 시간당 $0.013 USD로 한 달 사용 비용이 $9.36 USD(13,636원)이 나오게 된다. 
+<br>
+
+하지만 12월에 보면 무려 2,976시간을 사용한 것으로 측정되어서 '왜 그런 것인지 확인해 보니?' EC2 연결에도 VPC 엔드포인트를 사용하지만, CI/CD를 하기 위해 CodePipeline의 CodeDeploy에서 VPC 엔드포인트를 사용하고 있었다.
+<br>
+
+그런데 CodeDeploy는 'CodeDeploy'와 'CodeDeploy-Commands-Secure' 이름을 가진 2개의 VPC 엔드포인트를 사용하고 있었다.
+<br>
+
+이게 무엇인지 찾아보니 [공식문서(Amazon Virtual Private 클라우드와 CodeDeploy 함께 사용)](https://docs.aws.amazon.com/ko_kr/codedeploy/latest/userguide/vpc-endpoints.html)를 읽지 않아서 생긴 나의 문제라는 것을 알 수 있었다.
+<br>
+
+Lambda 또는 ECS와 다르게 EC2 배포에서는 2개의 엔드포인트가 필요하다고 정확히 써뒀다.
+<br>
+<br>
+
+<img width="646" alt="image" src="https://github.com/user-attachments/assets/ed12c2be-ccc0-4a24-96fe-8074141fc11b" />
+
+<br>
+<br>
+
+이를 해결하기 위해서는 Bastion Server를 둔다던지 다른 방법이 있지만,, NAT 인스턴스가 퍼블릭 서브넷으로 오게 되고 EIP를 통해 Public IP를 가지게 되면서부터 사실상 VPC 엔드포인트는 사용하지 않아도 되는 기능이 되었다!
+
+<br>
+<br>
+ 
+결론적으로 비용은 추후에 청구되겠지만 3개의 VPC 엔드포인트의 비용이 매 달 $28.08 USD(40,907원)를 아낄 수 있게 될 것이다! 야~~호~~~
+
+<br>
+<br>
+
+## 최종 결론
+<br>
+
+NAT Instance를 사용하여 NAT Gateway와 VPC Endpoint를 사용하지 않도록 하여 총 $70.56 USD(102,792원), 부가세 포함해서 약 64%의 비용을 아낄 수 있게 되는 것이다! 야~~호~~~야~~호~~~

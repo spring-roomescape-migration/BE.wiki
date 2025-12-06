@@ -1,7 +1,9 @@
 # [위키](https://github.com/spring-roomescape-migration/spring-roomescape-migration/wiki)
 
 ### **코드리뷰**
-- 코드리뷰
+- [코드리뷰](https://github.com/spring-roomescape-migration/spring-roomescape-migration/wiki/%EC%BD%94%EB%93%9C%EB%A6%AC%EB%B7%B0)
+
+<br>
 
 ### **인프라**
 - [CI, CD의 필요성](https://github.com/spring-roomescape-migration/spring-roomescape-migration/wiki/CI,-CD%EC%9D%98-%ED%95%84%EC%9A%94%EC%84%B1)

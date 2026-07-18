@@ -1,7 +1,7 @@
 # [위키](https://github.com/spring-roomescape-migration/spring-roomescape-migration/wiki)
 
 ### **코드리뷰**
-- [codereview](https://github.com/spring-roomescape-migration/BE/wiki/%EC%BD%94%EB%93%9C%EB%A6%AC%EB%B7%B0)
+- [codereview](https://github.com/spring-roomescape-migration/BE/wiki/codereview)
 
 <br>
 
